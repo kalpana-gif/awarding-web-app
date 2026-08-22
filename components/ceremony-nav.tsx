@@ -72,7 +72,7 @@ export function CeremonyNav({
   };
 
   return (
-    <nav className={`inline-flex items-center overflow-hidden rounded-[.9rem] border border-white/30 bg-white/15 p-1 shadow-[0_10px_24px_rgba(60,42,90,0.13),inset_0_1px_0_rgba(255,255,255,0.52)] backdrop-blur-xl ${className}`} aria-label={ariaLabel}>
+    <nav className={`inline-flex w-[43rem] min-w-[43rem] max-w-[43rem] flex-none items-center overflow-hidden rounded-[.9rem] border border-white/30 bg-white/15 p-1 shadow-[0_10px_24px_rgba(60,42,90,0.13),inset_0_1px_0_rgba(255,255,255,0.52)] backdrop-blur-xl ${className}`} aria-label={ariaLabel}>
       <div ref={navItemsRef} className="relative flex items-center gap-1">
         {pillPosition && <span key={selectedIndex} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 animate-nav-liquid rounded-[.72rem] border border-white/80 bg-white/95 shadow-[0_2px_8px_rgba(48,31,70,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] transition-[transform,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ width: pillPosition.width, transform: `translateX(${pillPosition.left}px)` }} />}
         {items.map((item, index) => {
