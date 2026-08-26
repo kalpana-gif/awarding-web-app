@@ -19,6 +19,7 @@ export interface ParticleTextProps {
   fontSize?: number | string;
   fontWeight?: number | string;
   fontFamily?: string;
+  horizontalAlign?: 'left' | 'center';
   verticalAlign?: 'top' | 'center';
   glow?: boolean;
   className?: string;
@@ -112,6 +113,7 @@ const ParticleText = ({
   fontSize = 'clamp(3rem, 12vw, 8rem)',
   fontWeight = 800,
   fontFamily = 'inherit',
+  horizontalAlign = 'center',
   verticalAlign = 'center',
   glow = true,
   className = '',
@@ -318,6 +320,7 @@ const ParticleText = ({
       const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
       const targets: Target[] = [];
       const step = Math.max(2, Math.floor(density));
+      const textStartX = horizontalAlign === 'left' ? padding : width / 2 - offscreen.width / 2;
       const textStartY = verticalAlign === 'top' ? padding : height / 2 - offscreen.height / 2;
 
       for (let y = 0; y < offscreen.height; y += step) {
@@ -325,7 +328,7 @@ const ParticleText = ({
           const alpha = imageData.data[(y * offscreen.width + x) * 4 + 3];
           if (alpha > 40) {
             targets.push({
-              x: width / 2 - offscreen.width / 2 + x,
+              x: textStartX + x,
               y: textStartY + y,
               alpha: alpha / 255
             });
@@ -459,6 +462,7 @@ const ParticleText = ({
     fontSize,
     fontWeight,
     fontFamily,
+    horizontalAlign,
     verticalAlign,
     glow
   ]);

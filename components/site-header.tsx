@@ -11,11 +11,14 @@ import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/categories", label: "Categories" },
-  { href: "/judging", label: "Judging" },
-  { href: "/event", label: "The event" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/our-team", label: "Our team" },
+  { href: "/voting", label: "Voting" },
+  { href: "/nominees", label: "Nominees" },
+  { href: "/events", label: "Events" },
+  { href: "/about", label: "About us" },
+  { href: "/contact", label: "Contact us" },
+  // Temporarily hidden until the editorial content is ready.
+  // { href: "/e-magazine", label: "E-magazine" },
 ];
 
 export function SiteHeader({ inverse = false, showTopBlur = false, wide = false }: { inverse?: boolean; showTopBlur?: boolean; wide?: boolean }) {
@@ -24,7 +27,6 @@ export function SiteHeader({ inverse = false, showTopBlur = false, wide = false 
   const tone = inverse ? "text-paper" : "text-ink";
   const isCurrentPage = (href: string) => href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
   const activeNavigationIndex = navigation.findIndex((item) => isCurrentPage(item.href));
-  const isApplicationPage = pathname === "/apply" || pathname.startsWith("/apply/");
   const contentWidth = wide ? "max-w-[1800px]" : "max-w-[1440px]";
 
   useEffect(() => {
@@ -69,10 +71,10 @@ export function SiteHeader({ inverse = false, showTopBlur = false, wide = false 
                 <span className="brand-mark"><Mark /></span>
                 <span className="brand-name text-[11px] font-bold uppercase leading-[.95] tracking-[.17em]">Awards<br />Platform</span>
               </Link>
-              <CeremonyNav items={navigation} activeIndex={activeNavigationIndex} className="hidden lg:inline-flex" />
+              <CeremonyNav items={navigation} activeIndex={activeNavigationIndex} className="hidden xl:inline-flex" />
               <div className="flex flex-none items-center gap-3">
                 <ThemeToggle inverse={inverse} />
-                <button type="button" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className={`header-menu-button flex h-11 items-center justify-center gap-2 px-3.5 lg:hidden ${open ? "is-open" : ""}`}>
+                <button type="button" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)} className={`header-menu-button flex h-11 items-center justify-center gap-2 px-3.5 xl:hidden ${open ? "is-open" : ""}`}>
                   <span className="sr-only">{open ? "Close" : "Open"} menu</span>
                   <span className="header-menu-label hidden text-[10px] font-bold uppercase tracking-[.12em] sm:inline">{open ? "Close" : "Menu"}</span>
                   <span className="header-menu-icon" aria-hidden="true"><span className={`block h-px w-4 bg-current transition ${open ? "translate-y-[3.5px] rotate-45" : ""}`} /><span className={`block h-px w-4 bg-current transition ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} /></span>
@@ -82,13 +84,12 @@ export function SiteHeader({ inverse = false, showTopBlur = false, wide = false 
           </div>
         </GlassSurface>
         {open && (
-          <nav id="mobile-navigation" className={`header-mobile-menu absolute inset-x-0 top-full border-y ${inverse ? "border-paper/20 bg-ink" : "border-ink/15 bg-paper"} px-5 py-5 sm:px-8 lg:hidden`} aria-label="Mobile navigation">
+          <nav id="mobile-navigation" className={`header-mobile-menu absolute inset-x-0 top-full border-y ${inverse ? "border-paper/20 bg-ink" : "border-ink/15 bg-paper"} px-5 py-5 sm:px-8 xl:hidden`} aria-label="Mobile navigation">
             <div className={`mx-auto ${contentWidth}`}>
               <p className="eyebrow mb-3 text-current/50">Explore the platform</p>
               <div className="grid gap-0">
                 {navigation.map((item, index) => <Link onClick={() => setOpen(false)} key={item.href} href={item.href} aria-current={isCurrentPage(item.href) ? "page" : undefined} className={`mobile-nav-link group border-b border-current/15 py-3.5 ${isCurrentPage(item.href) ? "is-current" : ""}`}><span className="font-mono text-[10px] opacity-50">0{index + 1}</span><span className="text-lg font-bold">{item.label}</span><span className="mobile-nav-arrow" aria-hidden="true">↗</span></Link>)}
               </div>
-              <Link onClick={() => setOpen(false)} href="/apply" aria-current={isApplicationPage ? "page" : undefined} className={`mobile-application mt-5 flex items-center justify-between ${isApplicationPage ? "is-current" : ""}`}><span><span className="eyebrow block opacity-60">For entrants</span><span className="mt-1 block text-base font-bold">Application guide</span></span><span className="text-lg" aria-hidden="true">↗</span></Link>
             </div>
           </nav>
         )}

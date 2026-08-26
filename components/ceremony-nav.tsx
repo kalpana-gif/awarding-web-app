@@ -16,7 +16,7 @@ interface CeremonyNavProps {
   ariaLabel?: string;
 }
 
-type PillPosition = { left: number; width: number };
+type IndicatorPosition = { left: number; width: number };
 
 export function CeremonyNav({
   items,
@@ -26,7 +26,7 @@ export function CeremonyNav({
 }: CeremonyNavProps) {
   const router = useRouter();
   const [selectedIndex, setSelectedIndex] = useState(activeIndex);
-  const [pillPosition, setPillPosition] = useState<PillPosition | null>(null);
+  const [indicatorPosition, setIndicatorPosition] = useState<IndicatorPosition | null>(null);
   const linksRef = useRef<Array<HTMLAnchorElement | null>>([]);
   const navigationTimer = useRef<number | null>(null);
   const navItemsRef = useRef<HTMLDivElement>(null);
@@ -38,12 +38,15 @@ export function CeremonyNav({
   useEffect(() => {
     const updatePillPosition = () => {
       const container = navItemsRef.current;
-      const selectedLink = linksRef.current[selectedIndex];
-      if (!container || !selectedLink) return;
+      const selectedLink = selectedIndex >= 0 ? linksRef.current[selectedIndex] : null;
+      if (!container || !selectedLink) {
+        setIndicatorPosition(null);
+        return;
+      }
 
       const containerBounds = container.getBoundingClientRect();
       const linkBounds = selectedLink.getBoundingClientRect();
-      setPillPosition({ left: linkBounds.left - containerBounds.left, width: linkBounds.width });
+      setIndicatorPosition({ left: linkBounds.left - containerBounds.left, width: linkBounds.width });
     };
 
     updatePillPosition();
@@ -55,7 +58,7 @@ export function CeremonyNav({
       observer.disconnect();
       window.removeEventListener("resize", updatePillPosition);
     };
-  }, [selectedIndex, items]);
+  }, [items, selectedIndex]);
 
   useEffect(() => () => {
     if (navigationTimer.current) window.clearTimeout(navigationTimer.current);
@@ -72,9 +75,9 @@ export function CeremonyNav({
   };
 
   return (
-    <nav className={`inline-flex items-center overflow-hidden rounded-[.9rem] border border-white/30 bg-white/15 p-1 shadow-[0_10px_24px_rgba(60,42,90,0.13),inset_0_1px_0_rgba(255,255,255,0.52)] backdrop-blur-xl ${className}`} aria-label={ariaLabel}>
+    <nav className={`ceremony-nav inline-flex w-fit min-w-0 flex-none items-center overflow-hidden rounded-[.9rem] border border-white/30 bg-white/15 p-1 shadow-[0_10px_24px_rgba(60,42,90,0.13),inset_0_1px_0_rgba(255,255,255,0.52)] backdrop-blur-xl ${className}`} aria-label={ariaLabel}>
       <div ref={navItemsRef} className="relative flex items-center gap-1">
-        {pillPosition && <span key={selectedIndex} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 animate-nav-liquid rounded-[.72rem] border border-white/80 bg-white/95 shadow-[0_2px_8px_rgba(48,31,70,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] transition-[transform,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ width: pillPosition.width, transform: `translateX(${pillPosition.left}px)` }} />}
+        {indicatorPosition && <span key={selectedIndex} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-0 animate-nav-liquid rounded-[.72rem] border border-white/80 bg-white/95 shadow-[0_2px_8px_rgba(48,31,70,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] transition-[transform,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ width: indicatorPosition.width, transform: `translateX(${indicatorPosition.left}px)` }} />}
         {items.map((item, index) => {
           const isSelected = selectedIndex === index;
           return (
@@ -84,7 +87,7 @@ export function CeremonyNav({
               ref={(element) => { linksRef.current[index] = element; }}
               aria-current={activeIndex === index ? "page" : undefined}
               onClick={(event) => selectLink(event, index, item.href)}
-              className={`relative z-10 inline-flex min-h-10 items-center justify-center rounded-[.72rem] px-7 py-2.5 text-[11px] font-bold uppercase tracking-[.1em] outline-none transition-[color,background-color,transform] duration-200 focus-visible:ring-2 focus-visible:ring-citron focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${isSelected ? "text-[#211707]" : "text-ink/70 hover:-translate-y-px hover:bg-white/40 hover:text-ink"}`}
+              className={`relative z-10 inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-[.72rem] px-7 py-2.5 text-[11px] font-bold uppercase tracking-[.1em] outline-none transition-[color,background-color,transform] duration-200 focus-visible:ring-2 focus-visible:ring-citron focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${isSelected ? "text-[#211707]" : "text-current/80 hover:-translate-y-px hover:bg-white/40 hover:text-current"}`}
             >
               <span>{item.label}</span>
             </Link>
