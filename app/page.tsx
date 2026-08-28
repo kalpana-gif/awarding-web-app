@@ -6,14 +6,10 @@ import { EventCountdown } from "@/components/event-countdown";
 import { ExpressionOfInterest } from "@/components/expression-of-interest";
 import { ProgrammeStatus } from "@/components/programme-status";
 import { BlurText } from "@/components/blur-text";
-import { CircleLink, SectionLabel, TextLink } from "@/components/ui";
+import { SectionLabel, TextLink } from "@/components/ui";
 import { ArrowUpRight } from "@/components/icons";
-
-const principles = [
-  ["01", "Deliberate by design", "A clear, editorial-led structure makes important information easy to find."],
-  ["02", "Fair by framework", "Eligibility, evidence and review criteria are designed to be visible before entry."],
-  ["03", "Considered in every detail", "Accessible interactions and honest states establish trust from the first visit."],
-];
+import { ConsideredAwardsExperience } from "@/components/considered-awards-experience";
+import { ProgrammeArchitecture } from "@/components/programme-architecture";
 
 const previewEvent = {
   startsAt: "2026-12-12T18:30:00+05:30",
@@ -36,7 +32,7 @@ const driftWallItems = [
 
 export default function Home() {
   return (
-    <div className="theme-awards ambient-violet overflow-hidden">
+    <div className="theme-awards ambient-violet [overflow-x:clip]">
       <SiteHeader inverse wide />
       <div className="ceremony-hero relative bg-ink text-paper">
         <div className="hero-aurora hero-aurora--one" aria-hidden="true" />
@@ -64,12 +60,9 @@ export default function Home() {
         </main>
       </div>
 
-      <section className="mx-auto max-w-[1800px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-        <div className="grid gap-10 lg:grid-cols-[.8fr_1.4fr] lg:gap-24"><SectionLabel number="01">A more considered awards experience</SectionLabel><div><p className="display max-w-4xl text-4xl leading-[.95] sm:text-5xl">Built around the information people need—before they decide to take part.</p><p className="mt-7 max-w-xl text-base leading-7 text-ink/65">This interface puts the programme, process and practical next steps in plain view. It uses only preview-safe content until the programme team approves its facts, identity and editorial materials.</p></div></div>
-        <div className="mt-16 border-t rule lg:mt-24"><div className="grid lg:grid-cols-3">{principles.map(([number, title, description]) => <article key={number} className="group border-b rule py-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"><p className="font-mono text-[11px] text-ink/45">{number}</p><h2 className="display mt-12 text-3xl leading-none">{title}</h2><p className="mt-4 max-w-sm text-sm leading-6 text-ink/65">{description}</p><div className="mt-7"><CircleLink href="/about" label={`Read about ${title}`} subtle /></div></article>)}</div></div>
-      </section>
+      <ConsideredAwardsExperience />
 
-      <section className="bg-[#e6e0d4] py-20 lg:py-28"><div className="mx-auto max-w-[1800px] px-5 sm:px-8 lg:px-12"><div className="grid gap-10 lg:grid-cols-[.8fr_1.4fr]"><SectionLabel number="02">Programme architecture</SectionLabel><div><p className="display max-w-3xl text-4xl leading-[.95] sm:text-5xl">A flexible framework for individual and corporate recognition.</p><p className="mt-6 max-w-xl text-base leading-7 text-ink/65">Category titles, eligibility, evidence requirements and entry windows will be managed as approved programme data—not hard-coded page content.</p></div></div><div className="mt-14 grid gap-4 md:grid-cols-2"><article className="relative min-h-[270px] overflow-hidden bg-ink p-7 text-paper sm:p-9"><p className="eyebrow text-citron">01 / Individual</p><h2 className="display mt-16 max-w-xs text-4xl leading-[.9]">For work led by an individual.</h2><div className="absolute bottom-7 right-7"><CircleLink href="/categories" label="Explore individual category framework" /></div></article><article className="relative min-h-[270px] overflow-hidden border border-ink/20 bg-paper p-7 sm:p-9"><p className="eyebrow text-ink/45">02 / Corporate</p><h2 className="display mt-16 max-w-xs text-4xl leading-[.9]">For impact created together.</h2><div className="absolute bottom-7 right-7"><CircleLink href="/categories" label="Explore corporate category framework" subtle /></div></article></div></div></section>
+      <ProgrammeArchitecture />
 
       <section className="bg-ink py-20 text-paper lg:py-28"><div className="mx-auto grid max-w-[1800px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.4fr] lg:px-12"><SectionLabel number="03" light>Trust is built in the process</SectionLabel><div><p className="display max-w-3xl text-5xl leading-[.9] sm:text-6xl">The work behind recognition should be as rigorous as the work it celebrates.</p><div className="mt-12 grid border-t rule-dark sm:grid-cols-3">{[["Eligibility", "Clear guidance before entry"], ["Review", "A documented evaluation path"], ["Publication", "Consent-led public profiles"]].map(([title, copy]) => <div className="border-b rule-dark py-6 sm:border-b-0 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0" key={title}><p className="text-sm font-bold">{title}</p><p className="mt-2 text-sm leading-6 text-paper/60">{copy}</p></div>)}</div><div className="mt-10"><TextLink href="/judging" dark>Explore the judging framework</TextLink></div></div></div></section>
 
